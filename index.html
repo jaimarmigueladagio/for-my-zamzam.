@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Zamzam — Once Yours, Jajai</title>
+<style>
+:root{--blue:#1769aa;--light:#eaf5ff;--deep:#0b3152;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,"Times New Roman",serif;background:linear-gradient(145deg,#061d32,#0e4f7a 55%,#d9efff);color:#123;min-height:100vh}
+.opening{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 35%,#2b8ac4,#06233b 75%);transition:opacity 1.2s,visibility 1.2s}
+.opening.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.card{text-align:center;color:white;padding:28px;max-width:430px}
+.envelope{width:220px;height:145px;margin:0 auto 28px;position:relative;cursor:pointer;filter:drop-shadow(0 18px 30px #0006);animation:float 3s ease-in-out infinite}
+.env-body{position:absolute;inset:0;background:#dcefff;border-radius:8px;overflow:hidden}
+.flap{position:absolute;left:0;top:0;width:0;height:0;border-left:110px solid transparent;border-right:110px solid transparent;border-top:82px solid #b9ddf5;transform-origin:top;transition:transform .8s}
+.letter-tab{position:absolute;left:28px;right:28px;top:38px;height:78px;background:white;border-radius:4px;transition:transform .8s;box-shadow:0 5px 12px #0002}
+.envelope.open .flap{transform:rotateX(180deg)}
+.envelope.open .letter-tab{transform:translateY(-70px)}
+@keyframes float{50%{transform:translateY(-8px)}}
+button{border:0;border-radius:999px;padding:13px 24px;background:white;color:var(--deep);font-weight:bold;cursor:pointer;box-shadow:0 8px 25px #0003}
+main{max-width:760px;margin:auto;padding:55px 20px 80px}
+.paper{background:#ffffffed;border-radius:24px;padding:38px 30px;box-shadow:0 25px 70px #001b3a55}
+h1{text-align:center;color:var(--deep);font-size:clamp(28px,7vw,48px);margin:0 0 8px}
+.subtitle{text-align:center;color:#4d7592;margin-bottom:32px}
+.controls{position:sticky;top:12px;z-index:3;display:flex;gap:10px;justify-content:center;margin-bottom:28px}
+.controls button{background:#0d5788;color:white}
+.controls input{display:none}
+.para{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease;line-height:1.8;font-size:18px;margin:0 0 22px}
+.para.show{opacity:1;transform:none}
+.closing{text-align:center;margin-top:55px;padding-top:35px;border-top:1px solid #b7d7eb;color:var(--deep)}
+.closing .blue{font-size:24px;color:#1769aa}
+.signature{font-size:25px;font-style:italic;margin-top:25px}
+.note{font:13px Arial,sans-serif;color:#6a879b;text-align:center;margin-top:25px}
+@media(max-width:600px){.paper{padding:28px 20px}.para{font-size:16.5px;line-height:1.75}}
+</style>
+</head>
+<body>
+<div class="opening" id="opening">
+  <div class="card">
+    <div class="envelope" id="envelope" aria-label="Open letter">
+      <div class="env-body"></div><div class="letter-tab"></div><div class="flap"></div>
+    </div>
+    <h2>For Zamzam,</h2>
+    <p>There's something I wanted you to read.</p>
+    <button id="openBtn">Open this, Zamzam ♡</button>
+  </div>
+</div>
+
+<main>
+<section class="paper">
+<h1>For Zamzam</h1>
+<div class="subtitle">something I couldn't say properly out loud</div>
+
+<div class="controls">
+  <button id="musicBtn">▶ Play “18”</button>
+  <button id="songBtn">♫ Switch to “Photograph”</button>
+</div>
+
+<audio id="song18" loop preload="metadata" src="18.mp3"></audio>
+<audio id="songPhoto" loop preload="metadata" src="Photograph.mp3"></audio>
+
+<div id="letter"></div>
+
+<div class="closing">
+  <div class="blue">the color blue was once mine :))</div>
+  <p>Maybe someday it'll just be a color again, and that's okay.</p>
+  <p>I hope whenever you see it, even for a moment, you'll remember that there was once a Jajai who genuinely loved you, supported you, and was incredibly proud of you.</p>
+  <div class="signature">Once yours,<br>Jajai</div>
+</div>
+<p class="note">The two audio files you provided are included in this private website package.</p>
+</section>
+</main>
+
+<script>
+const paragraphs = [
+`Hi Zamzam, I'm really sorry na hinayaan kong ikaw lang lumaban. I really did not mean to make you feel na hinahayaan lang kita. I have many reasons, pero hindi ko na iisa-isahin yun, Zamzam, for the sake of your own peace.`,
+`I know I'm the one who disturbed you nung December, but I hope, Zamzam, na hindi yun naging “istorbo” for you. You have every right naman to be mad, sad, or feel whatever you need to feel. It's all valid.`,
+`I'm sorry I can't continue, Zamzam. I have so many reasons to leave, but I really chose to stay sa'yo. Kahit nahihirapan ako, I still chose to stay for the sake of your own happiness. The moment na sinabi mo sa'kin dati na super nahirapan ka mag-isa, with no hesitation, I promised myself na ayaw kitang iwan at ayaw kitang pabayaan. Welp, I didn't expect na magbabago pala lahat ng 'yon, Zamzam.`,
+`I want to be completely honest with you. Hindi ako napagod, Zamzam. Kundi nakita ko lang ang isang ugali sa'yo na hinding-hindi ko inaasahan. I don't know, pero Zamzam, I can't really tell why parang magkaibang Ellaiza na ang nakilala ko. I absolutely believe na people change every single day. I also believe na nagbabago talaga ang mga tao dahil may natututunan sila araw-araw. Pero that doesn't mean na pati yung puso natin kailangan magbago rin. Every person has something within them that becomes part of who they are, something they're known for.`,
+`And I will honestly tell you na yung version ng Ellaiza na nakilala at nagustuhan ko noon, hindi ko na nakikita sa version ng relationship natin ngayon. I'm really sorry if the things you've experienced before changed the way you protect yourself and love someone. And I'm sorry na yung version mo na minahal ko noon, hindi ko na naramdaman the same way ngayon.`,
+`I'm really invested, and I really love the relationship that we had. Pero Zamzam, ayaw ko ring nakikita kang nahihirapan. I don't want to make you go insane sa'kin habang hinihintay mo yung day na sagutin kita. Sobrang nasasaktan ako, Zamzam, sa tuwing nagkakaroon tayo ng usapan na nasasaktan kita nang sobra. That destroys me.`,
+`Sobrang hirap din for me gumawa ng mga bagay na hindi ko alam kung matutuwa ka ba or not. Siguro sabihin na rin natin na wala talaga akong experience sa panliligaw and pakikipag-usap sa isang girl consistently, dahil wala naman akong nakausap before you.`,
+`I'm sorry, Zamzam. I'm really sorry. Nasasaktan ako sobra na minsan mas pinili kong manahimik kaysa ipaglaban yung relationship natin. Pero I believe na it's for the better. Yung sakit, Zamzam, na mararamdaman mo ngayon sa pag-alis ko ay isang beses na kirot. Hinding-hindi ko kayang makita na palagi kitang nasasaktan habang binubuo pa natin yung future natin para maging “tayo.” Much better na, Zamzam, yung masaktan nang isang beses kaysa sa masaktan nang paulit-ulit habang nagtitiis ka sa'kin.`,
+`Pero bago ko tuluyang sabihin goodbye, gusto ko ring maging honest tungkol sa side ko. There were moments na I felt unheard and invalidated din. Hindi dahil ayaw kong pakinggan yung feelings mo, pero sometimes when I tried to explain my side or ask for clarification, parang nawawala rin yung space para sabihin ko kung ano yung nararamdaman ko. I know your pain was real, pero mine was real too. I never wanted us to reach a point where one person's feelings had to disappear for the other person's feelings to be heard.`,
+`I realized many things about our relationship while processing everything. I realized na hindi pala sapat na pareho tayong nagmamahal kung hindi natin nararamdaman yung pagmamahal ng isa't isa in the same way. I realized that good intentions can still hurt someone, and sometimes trying your best doesn't automatically mean you're giving the other person what they need. I also realized na we both carried things that we didn't always know how to communicate properly.`,
+`And I'm sorry for every moment na nasaktan kita, for every insecurity na naparamdam ko, for every mabigat na feeling na kinimkim mo dahil sa'kin, and for every time na ginawa kitang magtanong kung mahalaga ka ba sa'kin. I'm sorry for the things I noticed too late, the things I didn't understand, and the things I thought were enough when they weren't enough for you. I'm sorry that loving me sometimes became something heavy for you.`,
+`Please don't ever think na I'm leaving because you weren't enough. You were someone I genuinely loved and valued. I'm leaving because I realized that continuing when we're both hurting this much might only make the things we love about each other become things we resent.`,
+`I always love you, Zamzam, okay? Ikaw lang talaga yung babaeng iniidolo at sinusuportahan ko nang sobrang sobra. Please, Zamzam, don't forget to always love yourself, ha? And always choose to do the right things na palagi kong pinapaalala sa'yo.`,
+`I will be alright, Zamzam, so please don't worry. I will always be the boy who genuinely loved you.`,
+`Zamzam, I forgot to mention din pala: I didn't know na last na pagkikita na pala natin 'yon, yung nagpunta ka nung birthday ko. Siguro kaya tayo umuwi nang madaling araw noon kasi iyon na pala talaga yung pinaka-last. I really wish that I hugged you so very tight that night and told you that I really love you so much.`,
+`Okay, Zamzam, this might be all it. Kahit mabigat sobra sa loob ko na pakawalan ka, pero ayun yung nararapat. Mas pipiliin kong makita kang masaya sa mga susunod na buwan kaysa makitang nasasaktan sa'kin paulit-ulit.`,
+`I wish you all the good luck, Zamzam. Good luck sa finals mo, good luck sa prelims and midterms! Good luck din, Zamzam, sa lahat ng competitions na sasalihan mo!!! Good luck din sa lahat ng mga gagawin mong decisions na alam kong para sa ikabubuti mo. :))`,
+`And eat welllll, Zamzam kooo. Kain palagi nang maayos, ha? Please take care of yourself, rest when you need to, and drink your water. :))`,
+`Sobrang sakit pala sabihin kapag alam kong hindi ko na masasabi ulit 'to kahit kanino. ☹️`,
+`Goodbye, Zamzam ko. I really hope na sana sa future, pareho na tayong maayos and may healthy living. I'm sorry, Zamzam, na I can't get to see you on your graduations and celebrations soon. I'm really sorry, Zamzam ko, kasi I can't be the man we've always talked about.`,
+`Goodbye, Zamzammmm. I hope our souls are meant to be happy in other universes and other versions of us out there.`,
+`Zamzam, iiilllooovvveeeyyyooouuusssooommmuuuccchhh.`
+];
+
+const letter=document.getElementById('letter');
+paragraphs.forEach(t=>{const p=document.createElement('p');p.className='para';p.textContent=t;letter.appendChild(p)});
+
+const opening=document.getElementById('opening'), envelope=document.getElementById('envelope');
+document.getElementById('openBtn').onclick=()=>{
+ envelope.classList.add('open');
+ setTimeout(()=>{opening.classList.add('hidden'); reveal();},900);
+};
+
+function reveal(){
+ const ps=[...document.querySelectorAll('.para')];
+ ps.forEach((p,i)=>setTimeout(()=>p.classList.add('show'),i*420));
+}
+
+const btn=document.getElementById('musicBtn');
+const songBtn=document.getElementById('songBtn');
+const s1=document.getElementById('song18'), s2=document.getElementById('songPhoto');
+let playing=false, current=0;
+
+function activeSong(){ return current===0?s1:s2; }
+function updateButtons(){
+  btn.textContent = playing ? '❚❚ Pause' : `▶ Play “${current===0?'18':'Photograph'}”`;
+  songBtn.textContent = current===0 ? '♫ Switch to “Photograph”' : '♫ Switch to “18”';
+}
+btn.onclick=async()=>{
+ const s=activeSong();
+ if(!playing){
+   try{await s.play(); playing=true; updateButtons();}
+   catch(e){btn.textContent='Unable to play audio';}
+ }else{
+   s.pause(); playing=false; updateButtons();
+ }
+};
+songBtn.onclick=async()=>{
+ const wasPlaying=playing;
+ s1.pause(); s2.pause();
+ current=current===0?1:0;
+ playing=false; updateButtons();
+ if(wasPlaying){
+   try{await activeSong().play(); playing=true; updateButtons();}
+   catch(e){}
+ }
+};
+[s1,s2].forEach(s=>s.addEventListener('ended',()=>{playing=false;updateButtons();}));
+updateButtons();
+</script>
+</body>
+</html>
